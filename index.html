@@ -197,4 +197,1692 @@
   <div id="app" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
     <!-- Header -->
-    <header class="flex flex-col lg:flex-row lg:items-center lg
+    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b-2 border-[#0a0a0a]">
+      <div class="flex items-center gap-3">
+        <img src="/favicon.jpg" alt="CAT 2027 Logo" class="w-10 h-10 rounded-xl object-cover border-2 border-[#0a0a0a]" />
+        <div class="flex items-center gap-2.5">
+          <span class="text-lg font-bold uppercase tracking-tight">CAT 2027</span>
+          <span id="days-left-text" class="px-2.5 py-0.5 rounded-lg border-2 border-[#0a0a0a] bg-white text-[11px] font-bold uppercase tabular-nums">-- days left</span>
+        </div>
+      </div>
+
+      <!-- Nav Tabs -->
+      <nav class="flex flex-wrap items-center gap-2" aria-label="Primary">
+        <button type="button" id="btn-nav-practice" class="clicky px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider">Practice</button>
+        <button type="button" id="btn-nav-mocks" class="clicky px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider">Mocks</button>
+        <button type="button" id="btn-nav-resources" class="clicky px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider">Resources</button>
+        <button type="button" id="btn-nav-history" class="clicky px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider">History</button>
+      </nav>
+
+      <!-- Utility Buttons -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="btn-toggle-sound" title="Toggle click sounds"
+          class="clicky w-9 h-9 rounded-xl bg-white flex items-center justify-center text-[#0a0a0a]" aria-label="Toggle click sounds">
+          <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+        <button type="button" id="btn-open-settings"
+          class="clicky w-9 h-9 rounded-xl bg-white flex items-center justify-center text-[#0a0a0a]" aria-label="Settings">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+        </button>
+        <button type="button" id="btn-sign-out"
+          class="clicky px-4 py-2 rounded-xl bg-white text-xs font-bold uppercase tracking-wider text-[#0a0a0a]">
+          Sign Out
+        </button>
+      </div>
+    </header>
+
+    <!-- Greeting & Quick Stats Banner -->
+    <section class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <h1 id="greeting-title" class="text-2xl sm:text-3xl font-bold uppercase tracking-tight">Good evening!</h1>
+        <p class="text-xs sm:text-sm font-medium text-zinc-600 mt-0.5">Daily discipline beats late-cycle cramming.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <div class="ink-card px-4 py-2.5 flex items-center gap-3">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Streak</div>
+            <div class="text-xl font-bold tabular-nums"><span id="stat-current-streak">0</span> <span class="text-xs font-medium text-zinc-500">days</span></div>
+          </div>
+          <div class="h-7 w-0.5 bg-zinc-200"></div>
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Best</div>
+            <div class="text-xl font-bold tabular-nums"><span id="stat-best-streak">0</span> <span id="stat-full-days-badge" class="text-xs font-medium text-zinc-500">(0 full)</span></div>
+          </div>
+        </div>
+
+        <button type="button" id="btn-quick-log-mock"
+          class="clicky px-4 py-3 rounded-xl bg-[#0a0a0a] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span>Log Mock</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PRACTICE VIEW -->
+    <main id="view-practice" class="space-y-5">
+      <!-- Date & Progress Bar -->
+      <section class="ink-card px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-prev-day" class="clicky w-8 h-8 rounded-lg bg-white flex items-center justify-center text-[#0a0a0a]" aria-label="Previous day">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <input type="date" id="date-picker" class="text-xs font-bold text-[#0a0a0a] bg-[#f5f4ef] border-2 border-[#0a0a0a] rounded-lg px-3 py-1.5 focus:outline-none" />
+          <button type="button" id="btn-next-day" class="clicky w-8 h-8 rounded-lg bg-white flex items-center justify-center text-[#0a0a0a]" aria-label="Next day">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="btn-jump-today" class="clicky px-3 py-1.5 rounded-lg text-xs font-bold uppercase bg-white text-[#0a0a0a]">
+            Today
+          </button>
+          <span id="date-human-badge" class="text-xs font-bold text-zinc-500 ml-1"></span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="text-xs font-bold uppercase tracking-wider">
+            <span id="selected-day-label">Today</span>: <span id="stat-day-done" class="tabular-nums">0</span>/3
+          </div>
+          <a id="btn-quick-gcal" href="#" target="_blank" rel="noopener noreferrer"
+            class="clicky inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold uppercase bg-white text-[#0a0a0a]">
+            <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+            <span>Calendar</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Three CAT Section Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-4" id="sections-grid"></section>
+
+      <!-- Consistency Grid & 7-Day Chart -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-6 ink-card p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xs font-bold uppercase tracking-[0.14em]">8-Week Consistency</h2>
+              <div class="flex items-center gap-1 text-[11px] font-bold text-zinc-500">
+                <span>0</span>
+                <span class="w-3 h-3 rounded-xs bg-white border border-[#0a0a0a] inline-block"></span>
+                <span class="w-3 h-3 rounded-xs bg-zinc-300 border border-[#0a0a0a] inline-block"></span>
+                <span class="w-3 h-3 rounded-xs bg-zinc-600 border border-[#0a0a0a] inline-block"></span>
+                <span class="w-3 h-3 rounded-xs bg-[#0a0a0a] border border-[#0a0a0a] inline-block"></span>
+                <span>3</span>
+              </div>
+            </div>
+            <div id="heatmap-container" class="overflow-x-auto pb-1"></div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t-2 border-zinc-100 flex items-center justify-between text-xs font-bold text-zinc-500">
+            <span id="heatmap-summary-text">0 full days</span>
+            <span id="selected-cell-hint" class="text-[#0a0a0a]"></span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 ink-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs font-bold uppercase tracking-[0.14em]">Last 7 Days Pulse</h2>
+            <span id="weekly-rate-pill" class="px-2.5 py-0.5 rounded-lg border-2 border-[#0a0a0a] bg-[#0a0a0a] text-white text-[11px] font-bold">0% weekly</span>
+          </div>
+          <div class="relative h-52">
+            <canvas id="weeklyChart"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MOCKS VIEW -->
+    <main id="view-mocks" class="hidden space-y-5">
+      <section class="ink-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 class="text-base font-bold uppercase tracking-wider">Log Mock Test</h2>
+          <div class="px-3.5 py-1.5 rounded-lg border-2 border-[#0a0a0a] bg-[#f5f4ef] text-xs font-bold">
+            Total Score: <span id="mock-live-total" class="text-sm tabular-nums">0</span>
+          </div>
+        </div>
+
+        <form id="form-log-mock" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1">Mock Name</label>
+              <input type="text" id="mock-name-input" placeholder="e.g. SIMCAT 1 / AIMCAT 04" required
+                class="w-full text-xs font-semibold bg-[#f5f4ef] border-2 border-[#0a0a0a] rounded-xl px-3.5 py-2.5 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1">Date</label>
+              <input type="date" id="mock-date-input" required
+                class="w-full text-xs font-semibold bg-[#f5f4ef] border-2 border-[#0a0a0a] rounded-xl px-3.5 py-2.5 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="bg-[#f5f4ef] border-2 border-[#0a0a0a] rounded-xl p-4 space-y-2.5">
+              <div class="text-xs font-bold uppercase">VARC</div>
+              <input type="number" id="mock-varc-score" placeholder="Score (e.g. 32)" required
+                class="mock-score-input w-full text-xs font-semibold bg-white border-2 border-[#0a0a0a] rounded-lg px-3 py-2 focus:outline-none" />
+              <input type="text" id="mock-varc-note" placeholder="Note (optional)"
+                class="w-full text-xs bg-white border-2 border-[#0a0a0a] rounded-lg px-3 py-2 focus:outline-none" />
+            </div>
+
+            <div class="bg-[#f5f4ef] border-2 border-[#0a0a0a] rounded-xl p-4 space-y-2.5">
+              <div class="text-xs font-bold uppercase">DILR</div>
+              <input type="number" id="mock-dilr-score" placeholder="Score (e.g. 24)" required
+                class="mock-score-input w-full text-xs font-semibold bg-white border-2 border-[#0a0a0a] rounded-lg px-3 py-2 focus:outline-none" />
+              <input type="text" id="mock-dilr-note" placeholder="Note (optional)"
+                class="w-full text-xs bg-white border-2 border-[#0a0a0a] rounded-lg px-3 py-2 focus:outline-none" />
+            </div>
+
+            <div class="bg-[#f5f4ef] border-2 border-[#0a0a0a] rounded-xl p-4 space-y-2.5">
+              <div class="text-xs font-bold uppercase">QA</div>
+              <input type="number" id="mock-qa-score" placeholder="Score (e.g. 28)" required
+                class="mock-score-input w-full text-xs font-semibold bg-white border-2 border-[#0a0a0a] rounded-lg px-3 py-2 focus:outline-none" />
+              <input type="text" id="mock-qa-note" placeholder="Note (optional)"
+                class="w-full text-xs bg-white border-2 border-[#0a0a0a] rounded-lg px-3 py-2 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit"
+              class="clicky px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#0a0a0a] text-white">
+              Save Mock Score →
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="ink-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h2 class="text-xs font-bold uppercase tracking-[0.14em]">Mock Score Progression</h2>
+            <span id="mock-best-pill" class="px-2.5 py-0.5 rounded-lg border-2 border-[#0a0a0a] bg-[#0a0a0a] text-white text-[11px] font-bold tabular-nums">Best: --</span>
+            <span id="mock-avg-pill" class="px-2.5 py-0.5 rounded-lg border-2 border-[#0a0a0a] bg-white text-[#0a0a0a] text-[11px] font-bold tabular-nums">Avg: --</span>
+          </div>
+
+          <div class="flex items-center gap-1.5" role="group" aria-label="Chart View">
+            <button type="button" id="btn-chart-all" class="clicky px-3 py-1 rounded-lg text-[11px] font-bold uppercase">All</button>
+            <button type="button" id="btn-chart-total" class="clicky px-3 py-1 rounded-lg text-[11px] font-bold uppercase">Total</button>
+            <button type="button" id="btn-chart-sections" class="clicky px-3 py-1 rounded-lg text-[11px] font-bold uppercase">Sections</button>
+          </div>
+        </div>
+
+        <div class="relative h-64">
+          <canvas id="mockScoreChart"></canvas>
+        </div>
+      </section>
+
+      <section class="ink-card p-5 sm:p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-[0.14em]">Logged Mocks</h2>
+          <span id="mock-count-label" class="text-xs font-bold text-zinc-500">0 mocks logged</span>
+        </div>
+        <div id="mocks-list" class="divide-y-2 divide-zinc-100"></div>
+      </section>
+    </main>
+
+    <!-- RESOURCES VIEW -->
+    <main id="view-resources" class="hidden space-y-5">
+      <section class="ink-card p-5 sm:p-6 space-y-4">
+        <h2 class="text-base font-bold uppercase tracking-wider">Saved Links</h2>
+        <form id="form-add-resource" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <input type="text" id="res-title-input" placeholder="Title" required
+            class="sm:col-span-4 text-xs font-medium bg-[#f5f4ef] border-2 border-[#0a0a0a] rounded-xl px-3.5 py-2.5 focus:outline-none" />
+          <input type="url" id="res-url-input" placeholder="https://..." required
+            class="sm:col-span-5 text-xs font-medium bg-[#f5f4ef] border-2 border-[#0a0a0a] rounded-xl px-3.5 py-2.5 focus:outline-none" />
+          <input type="text" id="res-tag-input" placeholder="Tag"
+            class="sm:col-span-2 text-xs font-medium bg-[#f5f4ef] border-2 border-[#0a0a0a] rounded-xl px-3.5 py-2.5 focus:outline-none" />
+          <button type="submit" class="clicky sm:col-span-1 px-4 py-2.5 rounded-xl text-xs font-bold uppercase bg-[#0a0a0a] text-white">
+            Add
+          </button>
+        </form>
+        <div id="custom-resources-list" class="space-y-2"></div>
+      </section>
+
+      <section class="ink-card p-5 sm:p-6 space-y-4">
+        <h2 class="text-base font-bold uppercase tracking-wider">Essay Reading Websites</h2>
+        <div id="curated-resources-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </section>
+    </main>
+
+    <!-- HISTORY VIEW -->
+    <main id="view-history" class="hidden space-y-5">
+      <section class="ink-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold uppercase tracking-wider">Practice History</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-export-json" class="clicky inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#0a0a0a]">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Export</span>
+            </button>
+            <label class="clicky inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#0a0a0a] cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Import</span>
+              <input type="file" id="input-import-json" accept="application/json,.json" class="hidden" />
+            </label>
+            <button type="button" id="btn-history-delete-data" class="clicky inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold uppercase bg-[#0a0a0a] text-white">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>Delete My Data</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border-2 border-[#0a0a0a] rounded-xl">
+          <table class="w-full text-left text-xs bg-white">
+            <thead class="bg-[#f5f4ef] border-b-2 border-[#0a0a0a] text-[#0a0a0a]">
+              <tr>
+                <th class="py-3 px-4 font-bold uppercase">Date</th>
+                <th class="py-3 px-4 font-bold uppercase">VARC</th>
+                <th class="py-3 px-4 font-bold uppercase">DILR</th>
+                <th class="py-3 px-4 font-bold uppercase">QA</th>
+                <th class="py-3 px-4 font-bold uppercase">Notes</th>
+              </tr>
+            </thead>
+            <tbody id="data-table-body" class="divide-y divide-zinc-200"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Settings & Reminders Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4">
+    <div class="ink-card max-w-md w-full p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold uppercase tracking-wider">Settings &amp; Reminders</h3>
+        <button type="button" id="btn-close-settings" class="clicky p-1.5 rounded-lg bg-white text-[#0a0a0a]">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div class="p-3.5 rounded-xl bg-[#f5f4ef] border-2 border-[#0a0a0a] flex items-center justify-between text-xs">
+          <span class="text-zinc-600 font-semibold">Signed in as</span>
+          <span id="account-email-label" class="font-bold text-[#0a0a0a]">Local Mode</span>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#f5f4ef] border-2 border-[#0a0a0a] space-y-2.5">
+          <div class="text-xs font-bold uppercase">Calendar Reminder</div>
+          <div class="grid grid-cols-2 gap-2">
+            <a id="link-google-calendar" href="#" target="_blank" rel="noopener noreferrer"
+              class="clicky inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold uppercase bg-[#0a0a0a] text-white">
+              Google Calendar
+            </a>
+            <button type="button" id="btn-download-ics"
+              class="clicky inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#0a0a0a]">
+              Download .ics
+            </button>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#f5f4ef] border-2 border-[#0a0a0a] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase">Browser Notification</span>
+            <button type="button" id="btn-toggle-notif" class="clicky px-3 py-1 rounded-lg text-[11px] font-bold uppercase">
+              Off
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="setting-reminder-time" class="text-[11px] font-bold text-zinc-600">Time:</label>
+            <input type="time" id="setting-reminder-time" class="text-xs font-bold bg-white border-2 border-[#0a0a0a] rounded-lg px-2.5 py-1" />
+          </div>
+        </div>
+
+        <div>
+          <label for="setting-exam-date" class="block text-xs font-bold uppercase mb-1">CAT 2027 Date</label>
+          <input type="date" id="setting-exam-date" class="w-full text-xs font-bold bg-[#f5f4ef] border-2 border-[#0a0a0a] rounded-xl px-3.5 py-2.5 focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase mb-1.5">Streak Rule</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btn-rule-all3" class="clicky px-3 py-2.5 rounded-xl text-xs font-bold uppercase text-left">
+              All 3 Sections
+            </button>
+            <button type="button" id="btn-rule-any1" class="clicky px-3 py-2.5 rounded-xl text-xs font-bold uppercase text-left">
+              At least 1 Section
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t-2 border-zinc-200 flex items-center justify-between">
+          <button type="button" id="btn-clear-all-data" class="clicky-flat text-xs font-bold uppercase text-zinc-600 hover:text-[#0a0a0a] underline">
+            Delete My Data
+          </button>
+          <button type="button" id="btn-save-settings" class="clicky px-5 py-2.5 rounded-xl text-xs font-bold uppercase bg-[#0a0a0a] text-white">
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Data Confirmation Modal -->
+  <div id="delete-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="ink-card max-w-sm w-full p-6 space-y-4">
+      <div class="space-y-1.5">
+        <h3 class="text-base font-bold uppercase">Delete all your data?</h3>
+        <p class="text-xs text-zinc-600 leading-relaxed">
+          This permanently removes your daily practice logs, streak history, mock scores, and saved links.
+        </p>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" id="btn-cancel-delete" class="clicky px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#0a0a0a]">
+          Cancel
+        </button>
+        <button type="button" id="btn-confirm-delete" class="clicky px-4 py-2 rounded-xl text-xs font-bold uppercase bg-[#0a0a0a] text-white">
+          Yes, Delete Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-[#0a0a0a] text-white border-2 border-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl shadow-[4px_4px_0_#0a0a0a]">
+    <span id="toast-msg">Saved</span>
+  </div>
+
+  <script>
+    (function () {
+      const SUPABASE_URL = 'https://byrpjsuakpzfatmgauor.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_EkodQ4u-7riKE1-p2vlQVQ_zcbVBasv';
+      const isSupabaseConfigured =
+        SUPABASE_URL !== 'YOUR_SUPABASE_URL' &&
+        SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY' &&
+        window.supabase &&
+        typeof window.supabase.createClient === 'function';
+
+      const sb = isSupabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+      const STORAGE_KEY = 'cat2027_multiuser_v1';
+
+      const SPLASH_QUOTES = [
+        'One essay. Two sets. Fifteen questions.',
+        'Consistency beats intensity.',
+        'Show up today, keep the streak alive.',
+        'Small daily reps compound fast.'
+      ];
+
+      let audioCtx = null;
+      function playClickSound(pitch) {
+        if (!state.soundEnabled) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(pitch || 540, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.04);
+          gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.045);
+        } catch (e) {}
+      }
+
+      function getTodayStr() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function addDays(dateStr, delta) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        dt.setDate(dt.getDate() + delta);
+        const yy = dt.getFullYear();
+        const mm = String(dt.getMonth() + 1).padStart(2, '0');
+        const dd = String(dt.getDate()).padStart(2, '0');
+        return `${yy}-${mm}-${dd}`;
+      }
+
+      function formatHumanDate(dateStr) {
+        const today = getTodayStr();
+        if (dateStr === today) return 'Today';
+        if (dateStr === addDays(today, -1)) return 'Yesterday';
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        return dt.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+      }
+
+      const DAILY_CHECKLIST = {
+        varc: [
+          { id: 'essay', label: 'Read 1 Essay' },
+          { id: 'rc', label: 'Solve 1 RC Passage' }
+        ],
+        dilr: [
+          { id: 'set1', label: 'Solve DILR Set 1' },
+          { id: 'set2', label: 'Solve DILR Set 2' }
+        ],
+        qa: [
+          { id: 'qa_qs', label: 'Solve 10–15 QA Questions' }
+        ]
+      };
+
+      const CURATED_RESOURCES = [
+        { title: 'Aeon Essays', url: 'https://aeon.co/', tag: 'Essays', desc: 'Philosophy, culture, science, and society.' },
+        { title: 'Arts & Letters Daily', url: 'https://www.aldaily.com/', tag: 'Aggregator', desc: 'Curated essays, criticism, and reviews.' },
+        { title: 'Nautilus Magazine', url: 'https://nautil.us/', tag: 'Science', desc: 'Long-form science and culture writing.' },
+        { title: 'The Guardian Long Read', url: 'https://www.theguardian.com/news/series/the-long-read', tag: 'Long-form', desc: 'In-depth reporting and analytical essays.' },
+        { title: '3 Quarks Daily', url: 'https://3quarksdaily.com/', tag: 'Aggregator', desc: 'Science, arts, philosophy, and literature.' },
+        { title: 'JSTOR Daily', url: 'https://daily.jstor.org/category/arts/', tag: 'Academic', desc: 'Essays grounded in academic research.' },
+        { title: 'Wait But Why', url: 'https://waitbutwhy.com/', tag: 'Deep Dives', desc: 'Long-form explainers on tech and ideas.' },
+        { title: 'Internet Encyclopedia of Philosophy', url: 'https://iep.utm.edu/', tag: 'Philosophy', desc: 'Clear articles on philosophical concepts.' }
+      ];
+
+      const SECTION_META = {
+        varc: { id: 'varc', name: 'VARC', fullName: 'Verbal Ability & RC' },
+        dilr: { id: 'dilr', name: 'DILR', fullName: 'Data Interp. & Logical Reasoning' },
+        qa: { id: 'qa', name: 'QA', fullName: 'Quantitative Aptitude' }
+      };
+
+      const DEFAULT_STATE = {
+        authenticated: false,
+        userEmail: '',
+        userId: null,
+        activePage: 'practice',
+        mockChartMode: 'all',
+        streakRule: 'all3',
+        examDate: '2027-11-28',
+        selectedDate: getTodayStr(),
+        soundEnabled: true,
+        notificationsEnabled: false,
+        reminderTime: '20:00',
+        lastNotifiedDate: '',
+        customResources: [],
+        mocks: [],
+        logs: {}
+      };
+
+      let state = loadLocalState();
+      let weeklyChartInstance = null;
+      let mockChartInstance = null;
+      let toastTimer = null;
+
+      function loadLocalState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              ...DEFAULT_STATE,
+              ...parsed,
+              selectedDate: getTodayStr(),
+              customResources: Array.isArray(parsed.customResources) ? parsed.customResources : [],
+              mocks: Array.isArray(parsed.mocks) ? parsed.mocks : [],
+              logs: parsed.logs || {}
+            };
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      function saveLocalState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      async function syncDayLogToCloud(dateStr, dayLog) {
+        if (!sb || !state.userId) return;
+        try {
+          await sb.from('daily_logs').upsert({
+            user_id: state.userId,
+            log_date: dateStr,
+            varc_done: Boolean(dayLog.varc.done),
+            varc_tasks: dayLog.varc.tasks || {},
+            varc_note: dayLog.varc.note || '',
+            dilr_done: Boolean(dayLog.dilr.done),
+            dilr_tasks: dayLog.dilr.tasks || {},
+            dilr_note: dayLog.dilr.note || '',
+            qa_done: Boolean(dayLog.qa.done),
+            qa_tasks: dayLog.qa.tasks || {},
+            qa_note: dayLog.qa.note || '',
+            updated_at: new Date().toISOString()
+          }, { onConflict: 'user_id,log_date' });
+        } catch (e) {}
+      }
+
+      async function syncMockToCloud(mockObj) {
+        if (!sb || !state.userId) return;
+        try {
+          await sb.from('mock_scores').insert({
+            id: mockObj.id,
+            user_id: state.userId,
+            name: mockObj.name,
+            mock_date: mockObj.date,
+            varc_score: mockObj.varc.score,
+            varc_note: mockObj.varc.note,
+            dilr_score: mockObj.dilr.score,
+            dilr_note: mockObj.dilr.note,
+            qa_score: mockObj.qa.score,
+            qa_note: mockObj.qa.note,
+            total: mockObj.total
+          });
+        } catch (e) {}
+      }
+
+      async function loadFromCloud(userId) {
+        if (!sb || !userId) return;
+        try {
+          const [{ data: logs }, { data: mocks }, { data: res }] = await Promise.all([
+            sb.from('daily_logs').select('*').eq('user_id', userId),
+            sb.from('mock_scores').select('*').eq('user_id', userId),
+            sb.from('saved_resources').select('*').eq('user_id', userId)
+          ]);
+
+          if (Array.isArray(logs)) {
+            const map = {};
+            logs.forEach(r => {
+              map[r.log_date] = {
+                date: r.log_date,
+                varc: { done: r.varc_done, note: r.varc_note || '', tasks: r.varc_tasks || {} },
+                dilr: { done: r.dilr_done, note: r.dilr_note || '', tasks: r.dilr_tasks || {} },
+                qa: { done: r.qa_done, note: r.qa_note || '', tasks: r.qa_tasks || {} }
+              };
+            });
+            state.logs = map;
+          }
+
+          if (Array.isArray(mocks)) {
+            state.mocks = mocks.map(m => ({
+              id: m.id,
+              name: m.name,
+              date: m.mock_date,
+              varc: { score: m.varc_score, note: m.varc_note || '' },
+              dilr: { score: m.dilr_score, note: m.dilr_note || '' },
+              qa: { score: m.qa_score, note: m.qa_note || '' },
+              total: m.total
+            }));
+          }
+
+          if (Array.isArray(res)) {
+            state.customResources = res.map(x => ({ id: x.id, title: x.title, url: x.url, tag: x.tag || '' }));
+          }
+          saveLocalState();
+        } catch (e) {}
+      }
+
+      async function deleteAllUserData() {
+        if (sb && state.userId) {
+          try {
+            await Promise.all([
+              sb.from('daily_logs').delete().eq('user_id', state.userId),
+              sb.from('mock_scores').delete().eq('user_id', state.userId),
+              sb.from('saved_resources').delete().eq('user_id', state.userId)
+            ]);
+          } catch (e) {}
+        }
+        state.logs = {};
+        state.mocks = [];
+        state.customResources = [];
+        saveLocalState();
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2200);
+      }
+
+      function getEmptyDayLog(dateStr) {
+        return {
+          date: dateStr,
+          varc: { done: false, note: '', tasks: {} },
+          dilr: { done: false, note: '', tasks: {} },
+          qa: { done: false, note: '', tasks: {} }
+        };
+      }
+
+      function getDayLog(dateStr) {
+        const existing = state.logs[dateStr];
+        if (!existing) return getEmptyDayLog(dateStr);
+        const base = getEmptyDayLog(dateStr);
+        return {
+          ...base,
+          ...existing,
+          varc: { ...base.varc, ...(existing.varc || {}), tasks: { ...((existing.varc && existing.varc.tasks) || {}) } },
+          dilr: { ...base.dilr, ...(existing.dilr || {}), tasks: { ...((existing.dilr && existing.dilr.tasks) || {}) } },
+          qa: { ...base.qa, ...(existing.qa || {}), tasks: { ...((existing.qa && existing.qa.tasks) || {}) } }
+        };
+      }
+
+      function countCompletedSections(dayLog) {
+        let c = 0;
+        if (dayLog.varc && dayLog.varc.done) c++;
+        if (dayLog.dilr && dayLog.dilr.done) c++;
+        if (dayLog.qa && dayLog.qa.done) c++;
+        return c;
+      }
+
+      function isDayQualifyingForStreak(dateStr) {
+        const log = state.logs[dateStr];
+        if (!log) return false;
+        const doneCount = countCompletedSections(log);
+        return state.streakRule === 'all3' ? doneCount === 3 : doneCount >= 1;
+      }
+
+      function computeStreaks() {
+        const today = getTodayStr();
+        let current = 0;
+        let cursor = isDayQualifyingForStreak(today) ? today : addDays(today, -1);
+        while (isDayQualifyingForStreak(cursor)) {
+          current++;
+          cursor = addDays(cursor, -1);
+        }
+
+        const allDates = Object.keys(state.logs).sort();
+        let best = 0;
+        let run = 0;
+        let prevDate = null;
+        let totalActiveDays = 0;
+        let totalFullDays = 0;
+
+        for (const d of allDates) {
+          const done = countCompletedSections(state.logs[d]);
+          if (done > 0) totalActiveDays++;
+          if (done === 3) totalFullDays++;
+          if (isDayQualifyingForStreak(d)) {
+            if (prevDate && addDays(prevDate, 1) === d) run++;
+            else run = 1;
+            if (run > best) best = run;
+            prevDate = d;
+          } else {
+            run = 0;
+            prevDate = null;
+          }
+        }
+
+        return { current, best: Math.max(best, current), totalActiveDays, totalFullDays };
+      }
+
+      function updateSectionField(sectionId, field, value) {
+        const dateStr = state.selectedDate;
+        const dayLog = getDayLog(dateStr);
+        dayLog[sectionId][field] = value;
+        state.logs[dateStr] = dayLog;
+        saveLocalState();
+        syncDayLogToCloud(dateStr, dayLog);
+      }
+
+      function toggleSubTask(sectionId, taskId) {
+        playClickSound(620);
+        const dateStr = state.selectedDate;
+        const dayLog = getDayLog(dateStr);
+        const tasks = DAILY_CHECKLIST[sectionId];
+        const prevDone = countCompletedSections(dayLog);
+
+        dayLog[sectionId].tasks[taskId] = !Boolean(dayLog[sectionId].tasks[taskId]);
+        dayLog[sectionId].done = tasks.every(t => Boolean(dayLog[sectionId].tasks[t.id]));
+        state.logs[dateStr] = dayLog;
+        saveLocalState();
+        syncDayLogToCloud(dateStr, dayLog);
+
+        const newDone = countCompletedSections(dayLog);
+        if (prevDone < 3 && newDone === 3) {
+          if (typeof confetti === 'function') {
+            confetti({ particleCount: 55, spread: 55, origin: { y: 0.7 }, colors: ['#0a0a0a', '#52525b', '#a1a1aa'] });
+          }
+          showToast(`3/3 completed for ${formatHumanDate(dateStr)}`);
+        }
+        renderAll();
+      }
+
+      function toggleSectionComplete(sectionId) {
+        playClickSound(480);
+        const dateStr = state.selectedDate;
+        const dayLog = getDayLog(dateStr);
+        const tasks = DAILY_CHECKLIST[sectionId];
+        const prevDone = countCompletedSections(dayLog);
+        const nextDone = !dayLog[sectionId].done;
+        dayLog[sectionId].done = nextDone;
+        tasks.forEach(t => { dayLog[sectionId].tasks[t.id] = nextDone; });
+        state.logs[dateStr] = dayLog;
+        saveLocalState();
+        syncDayLogToCloud(dateStr, dayLog);
+
+        const newDone = countCompletedSections(dayLog);
+        if (prevDone < 3 && newDone === 3) {
+          if (typeof confetti === 'function') {
+            confetti({ particleCount: 55, spread: 55, origin: { y: 0.7 }, colors: ['#0a0a0a', '#52525b', '#a1a1aa'] });
+          }
+          showToast(`3/3 completed for ${formatHumanDate(dateStr)}`);
+        }
+        renderAll();
+      }
+
+      function getGoogleCalendarUrl() {
+        const title = encodeURIComponent('CAT 2027 Daily Practice');
+        const details = encodeURIComponent('VARC (1 Essay + 1 RC), DILR (2 Sets), QA (10-15 Questions).');
+        const recur = encodeURIComponent('RRULE:FREQ=DAILY');
+        return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&recur=${recur}`;
+      }
+
+      function downloadIcsReminder() {
+        const [hh, mm] = (state.reminderTime || '20:00').split(':');
+        const todayCompact = getTodayStr().replace(/-/g, '');
+        const dtStart = `${todayCompact}T${hh}${mm}00`;
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//CAT 2027 Daily Practice//EN',
+          'BEGIN:VEVENT',
+          `UID:cat2027-daily-${Date.now()}@tracker`,
+          `DTSTAMP:${todayCompact}T000000Z`,
+          `DTSTART:${dtStart}`,
+          'DURATION:PT1H',
+          'RRULE:FREQ=DAILY',
+          'SUMMARY:CAT 2027 Daily Practice',
+          'DESCRIPTION:VARC (1 Essay + 1 RC), DILR (2 Sets), QA (10-15 Questions)',
+          'BEGIN:VALARM',
+          'TRIGGER:-PT0M',
+          'ACTION:DISPLAY',
+          'DESCRIPTION:CAT 2027 Daily Practice',
+          'END:VALARM',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cat_2027_daily_reminder.ics';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Downloaded .ics reminder');
+      }
+
+      function renderAuthVisibility() {
+        const authEl = document.getElementById('auth-screen');
+        const appEl = document.getElementById('app');
+        if (state.authenticated) {
+          authEl.classList.add('hidden');
+          appEl.classList.remove('hidden');
+        } else {
+          authEl.classList.remove('hidden');
+          appEl.classList.add('hidden');
+        }
+      }
+
+      function renderHeader() {
+        const today = new Date(getTodayStr() + 'T00:00:00');
+        const exam = new Date(state.examDate + 'T00:00:00');
+        const diffDays = Math.max(0, Math.ceil((exam - today) / (1000 * 60 * 60 * 24)));
+        document.getElementById('days-left-text').textContent = `${diffDays} days left`;
+
+        const hr = new Date().getHours();
+        const part = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+        const namePart = state.userEmail && state.userEmail !== 'Local Mode' && state.userEmail.includes('@')
+          ? `, ${state.userEmail.split('@')[0]}`
+          : '';
+        document.getElementById('greeting-title').textContent = `${part}${namePart}!`;
+
+        const pages = ['practice', 'mocks', 'resources', 'history'];
+        const btnIds = { practice: 'btn-nav-practice', mocks: 'btn-nav-mocks', resources: 'btn-nav-resources', history: 'btn-nav-history' };
+        const viewIds = { practice: 'view-practice', mocks: 'view-mocks', resources: 'view-resources', history: 'view-history' };
+
+        pages.forEach(p => {
+          const btn = document.getElementById(btnIds[p]);
+          const view = document.getElementById(viewIds[p]);
+          if (state.activePage === p) {
+            btn.className = 'clicky px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#0a0a0a] text-white';
+            view.classList.remove('hidden');
+          } else {
+            btn.className = 'clicky px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-white text-[#0a0a0a]';
+            view.classList.add('hidden');
+          }
+        });
+
+        const sIcon = document.getElementById('sound-icon');
+        if (sIcon) sIcon.setAttribute('data-lucide', state.soundEnabled ? 'volume-2' : 'volume-x');
+        document.getElementById('btn-quick-gcal').href = getGoogleCalendarUrl();
+      }
+
+      function renderStats() {
+        const { current, best, totalFullDays } = computeStreaks();
+        document.getElementById('stat-current-streak').textContent = current;
+        document.getElementById('stat-best-streak').textContent = best;
+        document.getElementById('stat-full-days-badge').textContent = `(${totalFullDays} full)`;
+
+        const dayLog = getDayLog(state.selectedDate);
+        const doneCount = countCompletedSections(dayLog);
+        document.getElementById('selected-day-label').textContent = formatHumanDate(state.selectedDate);
+        document.getElementById('stat-day-done').textContent = doneCount;
+
+        document.getElementById('date-picker').value = state.selectedDate;
+        document.getElementById('date-human-badge').textContent = formatHumanDate(state.selectedDate);
+      }
+
+      function renderSections() {
+        const grid = document.getElementById('sections-grid');
+        const dayLog = getDayLog(state.selectedDate);
+        const order = ['varc', 'dilr', 'qa'];
+
+        grid.innerHTML = order.map((key) => {
+          const meta = SECTION_META[key];
+          const data = dayLog[key];
+          const isDone = Boolean(data.done);
+          const tasks = DAILY_CHECKLIST[key];
+
+          const checklistHtml = tasks.map(t => {
+            const checked = Boolean(data.tasks && data.tasks[t.id]);
+            return `
+              <label class="clicky flex items-center gap-2.5 py-2.5 px-3.5 rounded-xl cursor-pointer ${
+                checked
+                  ? 'bg-[#0a0a0a] text-white'
+                  : 'bg-[#f5f4ef] text-[#0a0a0a]'
+              }">
+                <input type="checkbox" data-task-section="${key}" data-task-id="${t.id}" ${checked ? 'checked' : ''}
+                  class="h-4 w-4 rounded border-[#0a0a0a] accent-[#0a0a0a] cursor-pointer" />
+                <span class="text-xs font-bold ${checked ? 'line-through opacity-80' : ''}">${t.label}</span>
+              </label>
+            `;
+          }).join('');
+
+          return `
+            <div class="ink-card p-5 flex flex-col justify-between space-y-4">
+              <div class="space-y-3.5">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="text-lg font-bold uppercase tracking-tight">${meta.name}</div>
+                    <div class="text-[11px] font-semibold text-zinc-500">${meta.fullName}</div>
+                  </div>
+                  ${isDone ? `<span class="px-2.5 py-1 rounded-lg border-2 border-[#0a0a0a] bg-[#0a0a0a] text-white text-[10px] font-bold uppercase">Done</span>` : ''}
+                </div>
+
+                <div class="space-y-2.5">${checklistHtml}</div>
+
+                <input type="text" data-section="${key}" data-field="note"
+                  value="${escapeHtml(data.note || '')}" placeholder="Note (optional)"
+                  class="section-input w-full text-xs font-medium bg-[#f5f4ef] border-2 border-[#0a0a0a] rounded-xl px-3.5 py-2.5 focus:outline-none" />
+              </div>
+
+              <button type="button" data-toggle-section="${key}"
+                class="clicky w-full py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer ${
+                  isDone
+                    ? 'bg-white text-[#0a0a0a]'
+                    : 'bg-[#0a0a0a] text-white'
+                }">
+                <i data-lucide="${isDone ? 'check' : 'circle'}" class="w-3.5 h-3.5"></i>
+                <span>${isDone ? 'Completed' : 'Mark Complete'}</span>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-task-section]').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            toggleSubTask(e.target.getAttribute('data-task-section'), e.target.getAttribute('data-task-id'));
+          });
+        });
+
+        grid.querySelectorAll('.section-input').forEach(el => {
+          el.addEventListener('input', (e) => {
+            updateSectionField(e.target.getAttribute('data-section'), e.target.getAttribute('data-field'), e.target.value);
+          });
+        });
+
+        grid.querySelectorAll('[data-toggle-section]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            toggleSectionComplete(e.currentTarget.getAttribute('data-toggle-section'));
+          });
+        });
+      }
+
+      function renderHeatmap() {
+        const container = document.getElementById('heatmap-container');
+        const today = getTodayStr();
+        const totalDays = 56;
+        const startDay = addDays(today, -(totalDays - 1));
+
+        let fullDays = 0;
+        const cells = [];
+        for (let i = 0; i < totalDays; i++) {
+          const d = addDays(startDay, i);
+          const log = state.logs[d];
+          const done = log ? countCompletedSections(log) : 0;
+          if (done === 3) fullDays++;
+
+          let bg = 'bg-white text-zinc-400';
+          if (done === 1) bg = 'bg-zinc-300 text-[#0a0a0a]';
+          if (done === 2) bg = 'bg-zinc-600 text-white';
+          if (done === 3) bg = 'bg-[#0a0a0a] text-white';
+
+          const isSelected = d === state.selectedDate;
+          const ring = isSelected ? 'ring-2 ring-[#0a0a0a] ring-offset-2' : '';
+
+          cells.push(`
+            <button type="button" data-heatmap-date="${d}" title="${d}: ${done}/3"
+              class="heatmap-cell w-6 h-6 sm:w-6.5 sm:h-6.5 rounded-md ${bg} ${ring} flex items-center justify-center text-[10px] font-bold">
+              ${done > 0 ? done : ''}
+            </button>
+          `);
+        }
+
+        container.innerHTML = `<div class="grid grid-cols-7 sm:grid-cols-14 gap-1.5 min-w-[240px]">${cells.join('')}</div>`;
+        document.getElementById('heatmap-summary-text').textContent = `${fullDays} full days in last 56 days`;
+        document.getElementById('selected-cell-hint').textContent = formatHumanDate(state.selectedDate);
+
+        container.querySelectorAll('[data-heatmap-date]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            playClickSound(580);
+            state.selectedDate = e.currentTarget.getAttribute('data-heatmap-date');
+            saveLocalState();
+            renderAll();
+          });
+        });
+      }
+
+      function renderChart() {
+        const ctx = document.getElementById('weeklyChart').getContext('2d');
+        const labels = [];
+        const varcDone = [];
+        const dilrDone = [];
+        const qaDone = [];
+        let totalCompleted = 0;
+
+        for (let i = 6; i >= 0; i--) {
+          const d = addDays(state.selectedDate, -i);
+          labels.push(formatHumanDate(d).replace(', ', ' '));
+          const log = getDayLog(d);
+          const v = log.varc.done ? 1 : 0;
+          const dl = log.dilr.done ? 1 : 0;
+          const q = log.qa.done ? 1 : 0;
+          varcDone.push(v);
+          dilrDone.push(dl);
+          qaDone.push(q);
+          totalCompleted += (v + dl + q);
+        }
+
+        const pct = Math.round((totalCompleted / 21) * 100);
+        document.getElementById('weekly-rate-pill').textContent = `${pct}% weekly`;
+
+        if (weeklyChartInstance) weeklyChartInstance.destroy();
+
+        weeklyChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              { label: 'VARC', data: varcDone, backgroundColor: '#0a0a0a', borderRadius: 4, borderSkipped: false },
+              { label: 'DILR', data: dilrDone, backgroundColor: '#52525b', borderRadius: 4, borderSkipped: false },
+              { label: 'QA', data: qaDone, backgroundColor: '#a1a1aa', borderRadius: 4, borderSkipped: false }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { boxWidth: 10, usePointStyle: true, pointStyle: 'rect', font: { family: 'Space Grotesk', size: 11, weight: '700' } }
+              },
+              tooltip: {
+                backgroundColor: '#0a0a0a',
+                padding: 10,
+                cornerRadius: 8,
+                titleFont: { family: 'Space Grotesk', size: 12, weight: '700' },
+                bodyFont: { family: 'Space Grotesk', size: 11 },
+                callbacks: {
+                  footer: (items) => `Total: ${items.reduce((acc, it) => acc + it.parsed.y, 0)} / 3 sections`
+                }
+              }
+            },
+            scales: {
+              x: { stacked: true, grid: { display: false }, ticks: { font: { family: 'Space Grotesk', size: 10, weight: '700' } } },
+              y: { stacked: true, beginAtZero: true, max: 3, grid: { color: 'rgba(10,10,10,0.08)' }, ticks: { stepSize: 1, font: { family: 'Space Grotesk', size: 10, weight: '700' } } }
+            }
+          }
+        });
+      }
+
+      function renderMocks() {
+        const mocks = [...state.mocks].sort((a, b) => a.date.localeCompare(b.date));
+        document.getElementById('mock-count-label').textContent = `${mocks.length} mock${mocks.length === 1 ? '' : 's'} logged`;
+
+        if (mocks.length > 0) {
+          const totals = mocks.map(m => m.total);
+          const best = Math.max(...totals);
+          const avg = Math.round(totals.reduce((a, b) => a + b, 0) / totals.length);
+          document.getElementById('mock-best-pill').textContent = `Best: ${best}`;
+          document.getElementById('mock-avg-pill').textContent = `Avg: ${avg}`;
+        } else {
+          document.getElementById('mock-best-pill').textContent = 'Best: --';
+          document.getElementById('mock-avg-pill').textContent = 'Avg: --';
+        }
+
+        const modeBtns = { all: 'btn-chart-all', total: 'btn-chart-total', sections: 'btn-chart-sections' };
+        Object.keys(modeBtns).forEach(m => {
+          const b = document.getElementById(modeBtns[m]);
+          b.className = state.mockChartMode === m
+            ? 'clicky px-3 py-1 rounded-lg text-[11px] font-bold uppercase bg-[#0a0a0a] text-white'
+            : 'clicky px-3 py-1 rounded-lg text-[11px] font-bold uppercase bg-white text-[#0a0a0a]';
+        });
+
+        const ctx = document.getElementById('mockScoreChart').getContext('2d');
+        if (mockChartInstance) mockChartInstance.destroy();
+
+        const grad = ctx.createLinearGradient(0, 0, 0, 240);
+        grad.addColorStop(0, 'rgba(10, 10, 10, 0.16)');
+        grad.addColorStop(1, 'rgba(10, 10, 10, 0.0)');
+
+        const labels = mocks.length ? mocks.map(m => m.name) : ['No mocks yet'];
+        const allDatasets = [];
+
+        if (state.mockChartMode === 'all' || state.mockChartMode === 'total') {
+          allDatasets.push({
+            label: 'Total',
+            data: mocks.length ? mocks.map(m => m.total) : [0],
+            borderColor: '#0a0a0a',
+            backgroundColor: grad,
+            fill: true,
+            borderWidth: 3,
+            pointRadius: 5,
+            pointHoverRadius: 8,
+            pointBackgroundColor: '#ffffff',
+            pointBorderColor: '#0a0a0a',
+            pointBorderWidth: 2.5,
+            tension: 0.3
+          });
+        }
+
+        if (state.mockChartMode === 'all' || state.mockChartMode === 'sections') {
+          allDatasets.push(
+            { label: 'VARC', data: mocks.length ? mocks.map(m => m.varc.score) : [0], borderColor: '#3f3f46', backgroundColor: '#3f3f46', borderWidth: 2, pointRadius: 4, pointHoverRadius: 6, tension: 0.3 },
+            { label: 'DILR', data: mocks.length ? mocks.map(m => m.dilr.score) : [0], borderColor: '#71717a', backgroundColor: '#71717a', borderDash: [5, 4], borderWidth: 2, pointRadius: 4, pointHoverRadius: 6, tension: 0.3 },
+            { label: 'QA', data: mocks.length ? mocks.map(m => m.qa.score) : [0], borderColor: '#a1a1aa', backgroundColor: '#a1a1aa', borderWidth: 2, pointRadius: 4, pointHoverRadius: 6, tension: 0.3 }
+          );
+        }
+
+        mockChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: { labels, datasets: allDatasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true, pointStyle: 'rect', font: { family: 'Space Grotesk', size: 11, weight: '700' } } },
+              tooltip: { backgroundColor: '#0a0a0a', padding: 12, cornerRadius: 8, titleFont: { family: 'Space Grotesk', size: 12, weight: '700' }, bodyFont: { family: 'Space Grotesk', size: 11 } }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { family: 'Space Grotesk', size: 11, weight: '700' } } },
+              y: { beginAtZero: true, grid: { color: 'rgba(10,10,10,0.08)' }, ticks: { font: { family: 'Space Grotesk', size: 11, weight: '700' } } }
+            }
+          }
+        });
+
+        const list = document.getElementById('mocks-list');
+        if (mocks.length === 0) {
+          list.innerHTML = `<div class="py-6 text-center text-xs font-medium text-zinc-400">No mock scores logged yet.</div>`;
+          return;
+        }
+
+        const reversed = [...mocks].reverse();
+        list.innerHTML = reversed.map(m => {
+          const notes = [
+            m.varc.note ? `VARC: ${escapeHtml(m.varc.note)}` : '',
+            m.dilr.note ? `DILR: ${escapeHtml(m.dilr.note)}` : '',
+            m.qa.note ? `QA: ${escapeHtml(m.qa.note)}` : ''
+          ].filter(Boolean).join(' · ');
+
+          return `
+            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-bold uppercase">${escapeHtml(m.name)}</span>
+                  <span class="text-[11px] font-medium text-zinc-500">${m.date}</span>
+                </div>
+                <div class="text-xs text-zinc-700 tabular-nums">
+                  Total <strong>${m.total}</strong> · VARC ${m.varc.score} · DILR ${m.dilr.score} · QA ${m.qa.score}
+                </div>
+                ${notes ? `<p class="text-[11px] text-zinc-500">${notes}</p>` : ''}
+              </div>
+              <button type="button" data-delete-mock="${m.id}" class="clicky self-start sm:self-center bg-white text-[#0a0a0a] p-1.5 rounded-lg" aria-label="Delete mock">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('[data-delete-mock]').forEach(btn => {
+          btn.addEventListener('click', async (e) => {
+            playClickSound(400);
+            const id = e.currentTarget.getAttribute('data-delete-mock');
+            state.mocks = state.mocks.filter(x => x.id !== id);
+            saveLocalState();
+            if (sb && state.userId) {
+              try { await sb.from('mock_scores').delete().eq('id', id); } catch (err) {}
+            }
+            showToast('Mock removed');
+            renderMocks();
+            if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+          });
+        });
+      }
+
+      function renderDataTable() {
+        const tbody = document.getElementById('data-table-body');
+        const dates = Object.keys(state.logs)
+          .filter(d => {
+            const l = state.logs[d];
+            return countCompletedSections(l) > 0 || (l.varc?.note || l.dilr?.note || l.qa?.note);
+          })
+          .sort()
+          .reverse();
+
+        if (dates.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-zinc-400">No records yet.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = dates.map(d => {
+          const l = getDayLog(d);
+          const notes = ['varc', 'dilr', 'qa']
+            .filter(k => l[k].note && l[k].note.trim())
+            .map(k => `${k.toUpperCase()}: ${escapeHtml(l[k].note.trim())}`)
+            .join(' · ');
+
+          return `
+            <tr class="hover:bg-zinc-50">
+              <td class="py-3 px-4 font-bold">
+                <button type="button" data-jump-log-date="${d}" class="hover:underline">${d}</button>
+              </td>
+              <td class="py-3 px-4 font-bold">${l.varc.done ? '✓' : '—'}</td>
+              <td class="py-3 px-4 font-bold">${l.dilr.done ? '✓' : '—'}</td>
+              <td class="py-3 px-4 font-bold">${l.qa.done ? '✓' : '—'}</td>
+              <td class="py-3 px-4 text-zinc-600">${notes || '—'}</td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-jump-log-date]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            playClickSound(540);
+            state.selectedDate = e.currentTarget.getAttribute('data-jump-log-date');
+            state.activePage = 'practice';
+            saveLocalState();
+            renderAll();
+          });
+        });
+      }
+
+      function renderResources() {
+        const curatedGrid = document.getElementById('curated-resources-grid');
+        curatedGrid.innerHTML = CURATED_RESOURCES.map(item => `
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+            class="clicky block p-4 rounded-xl bg-white">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase">${escapeHtml(item.title)}</span>
+              <span class="px-2 py-0.5 rounded-md border border-[#0a0a0a] text-[10px] font-bold uppercase">${escapeHtml(item.tag)}</span>
+            </div>
+            <p class="text-xs text-zinc-600 mt-1.5">${escapeHtml(item.desc)}</p>
+          </a>
+        `).join('');
+
+        const customList = document.getElementById('custom-resources-list');
+        if (!state.customResources || state.customResources.length === 0) {
+          customList.innerHTML = `<div class="text-xs text-zinc-400">No saved links yet.</div>`;
+          return;
+        }
+
+        customList.innerHTML = state.customResources.map((res, idx) => `
+          <div class="flex items-center justify-between gap-3 py-2.5 px-3.5 rounded-xl bg-[#f5f4ef] border-2 border-[#0a0a0a]">
+            <div class="min-w-0">
+              <a href="${escapeHtml(res.url)}" target="_blank" rel="noopener noreferrer"
+                class="text-xs font-bold hover:underline truncate block">
+                ${escapeHtml(res.title)} ${res.tag ? `· ${escapeHtml(res.tag)}` : ''}
+              </a>
+            </div>
+            <button type="button" data-delete-resource="${idx}" class="clicky bg-white p-1.5 rounded-lg shrink-0" aria-label="Delete">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `).join('');
+
+        customList.querySelectorAll('[data-delete-resource]').forEach(btn => {
+          btn.addEventListener('click', async (e) => {
+            playClickSound(400);
+            const idx = Number(e.currentTarget.getAttribute('data-delete-resource'));
+            const removed = state.customResources[idx];
+            state.customResources.splice(idx, 1);
+            saveLocalState();
+            if (sb && state.userId && removed && removed.id) {
+              try { await sb.from('saved_resources').delete().eq('id', removed.id); } catch (err) {}
+            }
+            showToast('Removed');
+            renderResources();
+            if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderSettingsModal() {
+        document.getElementById('setting-exam-date').value = state.examDate;
+        document.getElementById('setting-reminder-time').value = state.reminderTime || '20:00';
+        document.getElementById('link-google-calendar').href = getGoogleCalendarUrl();
+        document.getElementById('account-email-label').textContent = state.userEmail || 'Local Mode';
+
+        const btnNotif = document.getElementById('btn-toggle-notif');
+        if (state.notificationsEnabled) {
+          btnNotif.textContent = 'Enabled';
+          btnNotif.className = 'clicky px-3 py-1 rounded-lg text-[11px] font-bold uppercase bg-[#0a0a0a] text-white';
+        } else {
+          btnNotif.textContent = 'Off';
+          btnNotif.className = 'clicky px-3 py-1 rounded-lg text-[11px] font-bold uppercase bg-white text-[#0a0a0a]';
+        }
+
+        const btnAll3 = document.getElementById('btn-rule-all3');
+        const btnAny1 = document.getElementById('btn-rule-any1');
+        if (state.streakRule === 'all3') {
+          btnAll3.className = 'clicky px-3 py-2.5 rounded-xl text-xs font-bold uppercase bg-[#0a0a0a] text-white text-left';
+          btnAny1.className = 'clicky px-3 py-2.5 rounded-xl text-xs font-bold uppercase bg-white text-[#0a0a0a] text-left';
+        } else {
+          btnAny1.className = 'clicky px-3 py-2.5 rounded-xl text-xs font-bold uppercase bg-[#0a0a0a] text-white text-left';
+          btnAll3.className = 'clicky px-3 py-2.5 rounded-xl text-xs font-bold uppercase bg-white text-[#0a0a0a] text-left';
+        }
+      }
+
+      function checkReminderNotification() {
+        if (!state.notificationsEnabled || !state.authenticated) return;
+        const today = getTodayStr();
+        if (state.lastNotifiedDate === today) return;
+        const todayDone = countCompletedSections(getDayLog(today));
+        if (todayDone >= 3) return;
+
+        const now = new Date();
+        const [rh, rm] = (state.reminderTime || '20:00').split(':').map(Number);
+        if (now.getHours() * 60 + now.getMinutes() >= rh * 60 + rm) {
+          state.lastNotifiedDate = today;
+          saveLocalState();
+          try {
+            if ('Notification' in window && Notification.permission === 'granted') {
+              new Notification('CAT 2027 Daily Practice', { body: `${3 - todayDone} section(s) left today.` });
+            }
+          } catch (e) {}
+        }
+      }
+
+      function renderAll() {
+        renderAuthVisibility();
+        if (state.authenticated) {
+          renderHeader();
+          renderStats();
+          renderSections();
+          renderHeatmap();
+          renderChart();
+          renderMocks();
+          renderDataTable();
+          renderResources();
+        }
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      }
+
+      const quoteEl = document.getElementById('loading-quote');
+      const subEl = document.getElementById('loading-sub');
+      const { current } = computeStreaks();
+      quoteEl.textContent = SPLASH_QUOTES[Math.floor(Math.random() * SPLASH_QUOTES.length)];
+      if (state.authenticated && current > 0) {
+        subEl.textContent = `Current streak: ${current} day${current === 1 ? '' : 's'} — keep it rolling`;
+      }
+
+      async function initAuth() {
+        if (sb) {
+          sb.auth.onAuthStateChange(async (event, session) => {
+            if (session && session.user) {
+              state.authenticated = true;
+              state.userId = session.user.id;
+              state.userEmail = session.user.email || '';
+              await loadFromCloud(state.userId);
+              saveLocalState();
+              renderAll();
+            }
+          });
+
+          try {
+            const { data } = await sb.auth.getSession();
+            if (data && data.session && data.session.user) {
+              state.authenticated = true;
+              state.userId = data.session.user.id;
+              state.userEmail = data.session.user.email || '';
+              await loadFromCloud(state.userId);
+            }
+          } catch (e) {}
+        }
+        renderAll();
+        setTimeout(() => {
+          const loader = document.getElementById('loading-screen');
+          if (loader) loader.classList.add('fade-out');
+        }, 800);
+      }
+
+      document.getElementById('btn-google-signin').addEventListener('click', async () => {
+        playClickSound(540);
+        if (!sb) {
+          showToast('Add Supabase keys for Google Sign-In, or use Local Mode');
+          return;
+        }
+        try {
+          await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href } });
+        } catch (e) {
+          showToast('Could not start Google Sign-In');
+        }
+      });
+
+      document.getElementById('form-email-auth').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        playClickSound(540);
+        const email = document.getElementById('auth-email').value.trim();
+        const password = document.getElementById('auth-password').value;
+        if (!sb) {
+          state.authenticated = true;
+          state.userEmail = email;
+          saveLocalState();
+          renderAll();
+          showToast('Signed in (Local Mode)');
+          return;
+        }
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) { showToast(error.message); return; }
+        state.authenticated = true;
+        state.userId = data.user.id;
+        state.userEmail = data.user.email || email;
+        await loadFromCloud(state.userId);
+        saveLocalState();
+        renderAll();
+        showToast('Signed in');
+      });
+
+      document.getElementById('btn-email-signup').addEventListener('click', async () => {
+        playClickSound(560);
+        const email = document.getElementById('auth-email').value.trim();
+        const password = document.getElementById('auth-password').value;
+        if (!email || password.length < 6) {
+          showToast('Enter email and 6+ character password');
+          return;
+        }
+        if (!sb) {
+          state.authenticated = true;
+          state.userEmail = email;
+          saveLocalState();
+          renderAll();
+          showToast('Account created (Local Mode)');
+          return;
+        }
+        const { data, error } = await sb.auth.signUp({ email, password });
+        if (error) { showToast(error.message); return; }
+        if (data.user) {
+          state.authenticated = true;
+          state.userId = data.user.id;
+          state.userEmail = data.user.email || email;
+          saveLocalState();
+          renderAll();
+          showToast('Account created');
+        } else {
+          showToast('Check your email to confirm sign up');
+        }
+      });
+
+      document.getElementById('btn-continue-local').addEventListener('click', () => {
+        playClickSound(540);
+        state.authenticated = true;
+        state.userEmail = 'Local Mode';
+        saveLocalState();
+        renderAll();
+      });
+
+      document.getElementById('btn-sign-out').addEventListener('click', async () => {
+        playClickSound(440);
+        if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
+        state.authenticated = false;
+        state.userId = null;
+        state.userEmail = '';
+        saveLocalState();
+        renderAll();
+        showToast('Signed out');
+      });
+
+      document.getElementById('btn-nav-practice').addEventListener('click', () => { playClickSound(560); state.activePage = 'practice'; saveLocalState(); renderAll(); });
+      document.getElementById('btn-nav-mocks').addEventListener('click', () => { playClickSound(560); state.activePage = 'mocks'; saveLocalState(); renderAll(); });
+      document.getElementById('btn-nav-resources').addEventListener('click', () => { playClickSound(560); state.activePage = 'resources'; saveLocalState(); renderAll(); });
+      document.getElementById('btn-nav-history').addEventListener('click', () => { playClickSound(560); state.activePage = 'history'; saveLocalState(); renderAll(); });
+
+      document.getElementById('btn-quick-log-mock').addEventListener('click', () => {
+        playClickSound(580);
+        state.activePage = 'mocks';
+        saveLocalState();
+        renderAll();
+      });
+
+      document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        saveLocalState();
+        if (state.soundEnabled) playClickSound(640);
+        renderHeader();
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+        showToast(state.soundEnabled ? 'Click sounds on' : 'Click sounds muted');
+      });
+
+      document.getElementById('btn-chart-all').addEventListener('click', () => { playClickSound(560); state.mockChartMode = 'all'; saveLocalState(); renderMocks(); });
+      document.getElementById('btn-chart-total').addEventListener('click', () => { playClickSound(560); state.mockChartMode = 'total'; saveLocalState(); renderMocks(); });
+      document.getElementById('btn-chart-sections').addEventListener('click', () => { playClickSound(560); state.mockChartMode = 'sections'; saveLocalState(); renderMocks(); });
+
+      document.getElementById('btn-prev-day').addEventListener('click', () => { playClickSound(520); state.selectedDate = addDays(state.selectedDate, -1); saveLocalState(); renderAll(); });
+      document.getElementById('btn-next-day').addEventListener('click', () => { playClickSound(520); state.selectedDate = addDays(state.selectedDate, 1); saveLocalState(); renderAll(); });
+      document.getElementById('btn-jump-today').addEventListener('click', () => { playClickSound(580); state.selectedDate = getTodayStr(); saveLocalState(); renderAll(); });
+
+      document.getElementById('date-picker').addEventListener('change', (e) => {
+        if (e.target.value) { state.selectedDate = e.target.value; saveLocalState(); renderAll(); }
+      });
+
+      document.getElementById('mock-date-input').value = getTodayStr();
+      document.querySelectorAll('.mock-score-input').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const v = Number(document.getElementById('mock-varc-score').value) || 0;
+          const d = Number(document.getElementById('mock-dilr-score').value) || 0;
+          const q = Number(document.getElementById('mock-qa-score').value) || 0;
+          document.getElementById('mock-live-total').textContent = v + d + q;
+        });
+      });
+
+      document.getElementById('form-log-mock').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        playClickSound(600);
+        const name = document.getElementById('mock-name-input').value.trim();
+        const date = document.getElementById('mock-date-input').value;
+        const vScore = Number(document.getElementById('mock-varc-score').value) || 0;
+        const dScore = Number(document.getElementById('mock-dilr-score').value) || 0;
+        const qScore = Number(document.getElementById('mock-qa-score').value) || 0;
+        const vNote = document.getElementById('mock-varc-note').value.trim();
+        const dNote = document.getElementById('mock-dilr-note').value.trim();
+        const qNote = document.getElementById('mock-qa-note').value.trim();
+        if (!name || !date) return;
+
+        const mockObj = {
+          id: 'mock_' + Date.now(),
+          name,
+          date,
+          varc: { score: vScore, note: vNote },
+          dilr: { score: dScore, note: dNote },
+          qa: { score: qScore, note: qNote },
+          total: vScore + dScore + qScore
+        };
+        state.mocks.push(mockObj);
+        saveLocalState();
+        await syncMockToCloud(mockObj);
+
+        document.getElementById('form-log-mock').reset();
+        document.getElementById('mock-date-input').value = getTodayStr();
+        document.getElementById('mock-live-total').textContent = '0';
+        showToast('Mock logged');
+        renderMocks();
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      });
+
+      document.getElementById('form-add-resource').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        playClickSound(580);
+        const title = document.getElementById('res-title-input').value.trim();
+        const url = document.getElementById('res-url-input').value.trim();
+        const tag = document.getElementById('res-tag-input').value.trim();
+        if (!title || !url) return;
+
+        const item = { id: 'res_' + Date.now(), title, url, tag };
+        state.customResources.unshift(item);
+        saveLocalState();
+        if (sb && state.userId) {
+          try { await sb.from('saved_resources').insert({ id: item.id, user_id: state.userId, title, url, tag }); } catch (err) {}
+        }
+
+        document.getElementById('res-title-input').value = '';
+        document.getElementById('res-url-input').value = '';
+        document.getElementById('res-tag-input').value = '';
+        showToast('Saved');
+        renderResources();
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      });
+
+      const modal = document.getElementById('settings-modal');
+      const deleteModal = document.getElementById('delete-confirm-modal');
+
+      document.getElementById('btn-open-settings').addEventListener('click', () => {
+        playClickSound(540);
+        renderSettingsModal();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      document.getElementById('btn-close-settings').addEventListener('click', () => {
+        playClickSound(460);
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('btn-download-ics').addEventListener('click', () => {
+        playClickSound(540);
+        downloadIcsReminder();
+      });
+
+      document.getElementById('btn-toggle-notif').addEventListener('click', async () => {
+        playClickSound(560);
+        if (!state.notificationsEnabled) {
+          try {
+            if ('Notification' in window && (await Notification.requestPermission()) === 'granted') {
+              state.notificationsEnabled = true;
+              showToast('Notifications enabled');
+            } else {
+              showToast('Use Google Calendar or .ics reminder');
+            }
+          } catch (e) {
+            showToast('Use Google Calendar or .ics reminder');
+          }
+        } else {
+          state.notificationsEnabled = false;
+          showToast('Notifications off');
+        }
+        saveLocalState();
+        renderSettingsModal();
+      });
+
+      document.getElementById('btn-rule-all3').addEventListener('click', () => { playClickSound(540); state.streakRule = 'all3'; renderSettingsModal(); });
+      document.getElementById('btn-rule-any1').addEventListener('click', () => { playClickSound(540); state.streakRule = 'any1'; renderSettingsModal(); });
+
+      document.getElementById('btn-save-settings').addEventListener('click', () => {
+        playClickSound(600);
+        const examVal = document.getElementById('setting-exam-date').value;
+        const timeVal = document.getElementById('setting-reminder-time').value;
+        if (examVal) state.examDate = examVal;
+        if (timeVal) state.reminderTime = timeVal;
+        saveLocalState();
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        showToast('Saved');
+        renderAll();
+      });
+
+      function openDeleteConfirm() {
+        playClickSound(420);
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        deleteModal.classList.remove('hidden');
+        deleteModal.classList.add('flex');
+      }
+
+      document.getElementById('btn-clear-all-data').addEventListener('click', openDeleteConfirm);
+      document.getElementById('btn-history-delete-data').addEventListener('click', openDeleteConfirm);
+
+      document.getElementById('btn-cancel-delete').addEventListener('click', () => {
+        playClickSound(460);
+        deleteModal.classList.add('hidden');
+        deleteModal.classList.remove('flex');
+      });
+
+      document.getElementById('btn-confirm-delete').addEventListener('click', async () => {
+        playClickSound(380);
+        await deleteAllUserData();
+        deleteModal.classList.add('hidden');
+        deleteModal.classList.remove('flex');
+        showToast('All data deleted');
+        renderAll();
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        playClickSound(540);
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `cat_2027_backup_${getTodayStr()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Exported JSON');
+      });
+
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (parsed && typeof parsed === 'object' && parsed.logs) {
+              state = { ...DEFAULT_STATE, ...parsed, authenticated: true, selectedDate: getTodayStr() };
+              saveLocalState();
+              showToast('Imported');
+              renderAll();
+            } else {
+              showToast('Invalid JSON');
+            }
+          } catch (err) {
+            showToast('Invalid JSON');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      initAuth();
+      checkReminderNotification();
+      setInterval(checkReminderNotification, 60000);
+    })();
+  </script>
+</body>
+</html>
+
