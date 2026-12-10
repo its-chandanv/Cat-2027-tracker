@@ -1579,7 +1579,7 @@
         showToast('Signed in');
       });
 
-      document.getElementById('btn-email-signup').addEventListener('click', async () => {
+    document.getElementById('btn-email-signup').addEventListener('click', async () => {
         playClickSound(560);
         const email = document.getElementById('auth-email').value.trim();
         const password = document.getElementById('auth-password').value;
@@ -1596,7 +1596,25 @@
           return;
         }
         const { data, error } = await sb.auth.signUp({ email, password });
-        if (error) { showToast(error.message); return; }
+        if (error) {
+          if (error.message.toLowerCase().includes('already registered')) {
+            const { data: signInData, error: signInErr } = await sb.auth.signInWithPassword({ email, password });
+            if (signInErr) {
+              showToast('Email already exists — check password & click Sign In');
+              return;
+            }
+            state.authenticated = true;
+            state.userId = signInData.user.id;
+            state.userEmail = signInData.user.email || email;
+            await loadFromCloud(state.userId);
+            saveLocalState();
+            renderAll();
+            showToast('Welcome back!');
+            return;
+          }
+          showToast(error.message);
+          return;
+        }
         if (data.user) {
           state.authenticated = true;
           state.userId = data.user.id;
