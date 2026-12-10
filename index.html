@@ -1542,36 +1542,42 @@
       if (state.authenticated && current > 0) {
         subEl.textContent = `Current streak: ${current} day${current === 1 ? '' : 's'} — keep it rolling`;
       }
-
       async function initAuth() {
-        if (sb) {
-          sb.auth.onAuthStateChange(async (event, session) => {
-            if (session && session.user) {
-              state.authenticated = true;
-              state.userId = session.user.id;
-              state.userEmail = session.user.email || '';
-              await loadFromCloud(state.userId);
-              saveLocalState();
-              renderAll();
-            }
-          });
+  // Always dismiss the splash screen after 900ms, even if Supabase is slow
+      setTimeout(() => {
+      const loader = document.getElementById('loading-screen');
+      if (loader) loader.classList.add('fade-out');
+      }, 900);
 
-          try {
-            const { data } = await sb.auth.getSession();
-            if (data && data.session && data.session.user) {
-              state.authenticated = true;
-              state.userId = data.session.user.id;
-              state.userEmail = data.session.user.email || '';
-              await loadFromCloud(state.userId);
-            }
-          } catch (e) {}
-        }
+      if (sb) {
+      sb.auth.onAuthStateChange(async (event, session) => {
+      if (session && session.user) {
+        state.authenticated = true;
+        state.userId = session.user.id;
+        state.userEmail = session.user.email || '';
+        await loadFromCloud(state.userId);
+        saveLocalState();
         renderAll();
-        setTimeout(() => {
-          const loader = document.getElementById('loading-screen');
-          if (loader) loader.classList.add('fade-out');
-        }, 800);
       }
+    });
+
+    try {
+      const sessionPromise = sb.auth.getSession();
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('Session timeout')), 3000)
+      );
+      const { data } = await Promise.race([sessionPromise, timeoutPromise]);
+      if (data && data.session && data.session.user) {
+        state.authenticated = true;
+        state.userId = data.session.user.id;
+        state.userEmail = data.session.user.email || '';
+        await loadFromCloud(state.userId);
+      }
+    } catch (e) {}
+  }
+
+  renderAll();
+}
 
       document.getElementById('btn-google-signin').addEventListener('click', async () => {
         playClickSound(540);
