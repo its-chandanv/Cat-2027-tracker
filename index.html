@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CAT 2027 — Daily Practice &amp; Mock Tracker</title>
-  <link rel="icon" type="image/jpeg" href="/favicon.png" />
+  <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -86,7 +86,7 @@
   <div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f5f4ef] text-[#0a0a0a] px-6 text-center">
     <div class="max-w-sm w-full space-y-5">
       <div class="mx-auto w-12 h-12 rounded-xl overflow-hidden border-2 border-[#0a0a0a] bg-[#0a0a0a] text-white flex items-center justify-center shadow-[4px_4px_0_#0a0a0a]">
-        <img src="/favicon.png" alt="CAT 2027" class="w-full h-full object-cover" />
+        <img src="/favicon.jpg" alt="CAT 2027" class="w-full h-full object-cover" />
       </div>
       <div class="space-y-1.5">
         <div class="text-[11px] font-bold uppercase tracking-[0.22em] text-zinc-500">CAT 2027</div>
@@ -106,7 +106,7 @@
     <!-- Top Zine Nav -->
     <header class="flex items-center justify-between py-2">
       <div class="flex items-center gap-2.5">
-        <img src="/favicon.png" alt="CAT 2027 Logo" class="w-8 h-8 rounded-full object-cover border-2 border-[#0a0a0a]" />
+        <img src="/favicon.jpg" alt="CAT 2027 Logo" class="w-8 h-8 rounded-full object-cover border-2 border-[#0a0a0a]" />
         <span class="text-xs font-bold uppercase tracking-[0.18em]">CAT 2027</span>
       </div>
       <div class="hidden sm:flex items-center gap-6 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-600">
@@ -199,7 +199,7 @@
     <!-- Header -->
     <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b-2 border-[#0a0a0a]">
       <div class="flex items-center gap-3">
-        <img src="/favicon.png" alt="CAT 2027 Logo" class="w-10 h-10 rounded-xl object-cover border-2 border-[#0a0a0a]" />
+        <img src="/favicon.jpg" alt="CAT 2027 Logo" class="w-10 h-10 rounded-xl object-cover border-2 border-[#0a0a0a]" />
         <div class="flex items-center gap-2.5">
           <span class="text-lg font-bold uppercase tracking-tight">CAT 2027</span>
           <span id="days-left-text" class="px-2.5 py-0.5 rounded-lg border-2 border-[#0a0a0a] bg-white text-[11px] font-bold uppercase tabular-nums">-- days left</span>
@@ -1534,7 +1534,6 @@
         }
         if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
       }
-
       const quoteEl = document.getElementById('loading-quote');
       const subEl = document.getElementById('loading-sub');
       const { current } = computeStreaks();
@@ -1542,41 +1541,6 @@
       if (state.authenticated && current > 0) {
         subEl.textContent = `Current streak: ${current} day${current === 1 ? '' : 's'} — keep it rolling`;
       }
-      async function initAuth() {
-  // Always dismiss the splash screen after 900ms, even if Supabase is slow
-      setTimeout(() => {
-      const loader = document.getElementById('loading-screen');
-      if (loader) loader.classList.add('fade-out');
-      }, 900);
-
-      sb.auth.onAuthStateChange(async (event, session) => {
-  if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session && session.user) {
-    state.authenticated = true;
-    state.userId = session.user.id;
-    state.userEmail = session.user.email || '';
-    await loadFromCloud(state.userId);
-    saveLocalState();
-    renderAll();
-  }
-});
-
-    try {
-      const sessionPromise = sb.auth.getSession();
-      const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error('Session timeout')), 3000)
-      );
-      const { data } = await Promise.race([sessionPromise, timeoutPromise]);
-      if (data && data.session && data.session.user) {
-        state.authenticated = true;
-        state.userId = data.session.user.id;
-        state.userEmail = data.session.user.email || '';
-        await loadFromCloud(state.userId);
-      }
-    } catch (e) {}
-  }
-
-  renderAll();
-}
 
       document.getElementById('btn-google-signin').addEventListener('click', async () => {
         playClickSound(540);
@@ -1888,6 +1852,42 @@
         e.target.value = '';
       });
 
+      async function initAuth() {
+        setTimeout(() => {
+          const loader = document.getElementById('loading-screen');
+          if (loader) loader.classList.add('fade-out');
+        }, 900);
+
+        if (sb) {
+          sb.auth.onAuthStateChange(async (event, session) => {
+            if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session && session.user) {
+              state.authenticated = true;
+              state.userId = session.user.id;
+              state.userEmail = session.user.email || '';
+              await loadFromCloud(state.userId);
+              saveLocalState();
+              renderAll();
+            }
+          });
+
+          try {
+            const sessionPromise = sb.auth.getSession();
+            const timeoutPromise = new Promise((_, reject) =>
+              setTimeout(() => reject(new Error('Session timeout')), 3000)
+            );
+            const { data } = await Promise.race([sessionPromise, timeoutPromise]);
+            if (data && data.session && data.session.user) {
+              state.authenticated = true;
+              state.userId = data.session.user.id;
+              state.userEmail = data.session.user.email || '';
+              await loadFromCloud(state.userId);
+            }
+          } catch (e) {}
+        }
+
+        renderAll();
+      }
+
       initAuth();
       checkReminderNotification();
       setInterval(checkReminderNotification, 60000);
@@ -1895,4 +1895,3 @@
   </script>
 </body>
 </html>
-
