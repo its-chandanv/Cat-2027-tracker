@@ -1656,10 +1656,15 @@
 
       document.getElementById('btn-sign-out').addEventListener('click', async () => {
         playClickSound(440);
-        if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
+        if (sb) {
+          try { await sb.auth.signOut(); } catch (e) {}
+        }
         state.authenticated = false;
         state.userId = null;
         state.userEmail = '';
+        state.logs = {};
+        state.mocks = [];
+        state.customResources = [];
         saveLocalState();
         renderAll();
         showToast('Signed out');
