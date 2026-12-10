@@ -1617,21 +1617,25 @@
         renderAll();
       });
 
-      document.getElementById('btn-sign-out').addEventListener('click', async () => {
-        playClickSound(440);
-        if (sb) {
-          try { await sb.auth.signOut(); } catch (e) {}
-        }
-        state.authenticated = false;
-        state.userId = null;
-        state.userEmail = '';
-        state.logs = {};
-        state.mocks = [];
-        state.customResources = [];
-        saveLocalState();
-        renderAll();
-        showToast('Signed out');
-      });
+      document.getElementById('btn-sign-out').addEventListener('click', () => {
+      playClickSound(440);
+
+  // 1. Update state and switch to the sign-in screen immediately
+  state.authenticated = false;
+  state.userId = null;
+  state.userEmail = '';
+  state.logs = {};
+  state.mocks = [];
+  state.customResources = [];
+  saveLocalState();
+  renderAll();
+  showToast('Signed out');
+
+  // 2. Clear the Supabase session in the background without blocking the UI
+  if (sb) {
+    sb.auth.signOut({ scope: 'local' }).catch(() => {});
+  }
+});
 
       document.getElementById('btn-nav-practice').addEventListener('click', () => { playClickSound(560); state.activePage = 'practice'; saveLocalState(); renderAll(); });
       document.getElementById('btn-nav-mocks').addEventListener('click', () => { playClickSound(560); state.activePage = 'mocks'; saveLocalState(); renderAll(); });
